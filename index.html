@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>VTU Maths Hub | 1st Year CSE</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #121d30;
+      --panel2: #17243a;
+      --text: #eaf1ff;
+      --muted: #9fb0ca;
+      --accent: #69a7ff;
+      --line: #263750;
+      --good: #39c98a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 10% 0%, #172c4a 0, transparent 35%), var(--bg);
+      color: var(--text);
+      font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    button, input, select { font: inherit; }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: var(--panel2);
+      color: var(--text);
+    }
+    button:hover, .nav button.active { border-color: var(--accent); background: #203758; }
+    button.primary { background: linear-gradient(120deg, #357de0, #7664db); border: 0; font-weight: 700; }
+    header {
+      padding: 22px clamp(16px, 4vw, 48px);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; gap: 12px; align-items: center; }
+    .logo {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: linear-gradient(135deg, #4c9cff, #9b78ff);
+      display: grid; place-items: center; font-size: 23px; font-weight: 900;
+    }
+    h1 { font-size: clamp(21px, 3vw, 30px); margin: 0; }
+    header p { margin: 3px 0 0; color: var(--muted); }
+    .tag { border: 1px solid #35557c; color: #b9d8ff; padding: 6px 10px; border-radius: 99px; font-size: 12px; }
+    .wrap { max-width: 1200px; margin: auto; padding: 24px clamp(14px, 3vw, 32px) 60px; }
+    .nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .nav button { background: transparent; color: var(--muted); }
+    .nav button.active { color: white; }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 15px; }
+    .card {
+      background: linear-gradient(160deg, var(--panel), #101a2b);
+      border: 1px solid var(--line); border-radius: 16px; padding: 18px; min-width: 0;
+    }
+    .span12 { grid-column: span 12; }
+    .span8 { grid-column: span 8; }
+    .span6 { grid-column: span 6; }
+    .span4 { grid-column: span 4; }
+    h2 { font-size: 20px; margin: 0 0 12px; }
+    h3 { font-size: 16px; margin: 0 0 8px; }
+    .muted { color: var(--muted); }
+    .stat { font-size: 28px; font-weight: 800; }
+    .small { font-size: 12px; color: var(--muted); }
+    .pill { display: inline-block; background: #203754; color: #b9d8ff; border-radius: 99px; padding: 3px 9px; font-size: 12px; margin: 2px; }
+    .progress { height: 8px; background: #26364d; border-radius: 99px; overflow: hidden; margin: 9px 0; }
+    .progress i { display: block; height: 100%; background: linear-gradient(90deg, #4b9eff, #a28cff); }
+    input, select {
+      width: 100%; background: #0c1728; border: 1px solid var(--line); border-radius: 10px;
+      color: var(--text); padding: 11px; margin: 5px 0 10px; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .row > * { flex: 1; }
+    .row button { flex: 0 0 auto; }
+    .topic, .question { padding: 12px; border: 1px solid var(--line); border-radius: 12px; margin: 8px 0; background: #101b2d; }
+    .topic summary { cursor: pointer; font-weight: 700; }
+    .topic p { color: var(--muted); margin: 8px 0; }
+    .lesson { margin-left: 14px; background: #0d1829; }
+    .lesson summary { color: #b9d8ff; }
+    .lesson ol { padding-left: 24px; }
+    .lesson li { margin: 6px 0; }
+    .lesson .formula {
+      color: #d5e6ff; font: 17px/1.7 "Cambria Math", Cambria, "STIX Two Math", Georgia, serif;
+      background: #101f33; border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 14px;
+      overflow-wrap: anywhere;
+    }
+    .lesson .math-label { display: block; color: #9fb0ca; font: 11px/1.4 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .08em; }
+    .lesson .solution-title { color: #d5e6ff; margin: 14px 0 6px; }
+    .lesson .problem-set { display: grid; gap: 8px; margin-top: 12px; }
+    .lesson .problem-set details { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #101b2d; }
+    .lesson .problem-set summary { cursor: pointer; color: var(--text); font-weight: 650; }
+    .lesson .problem-set .formula { font-size: 15px; }
+    .lesson .problem-set ol { margin-bottom: 8px; }
+    .lesson .answer-line { color: #a7f3d0; font-weight: 650; }
+    .question { border-width: 0 0 1px; border-radius: 0; }
+    .answer { display: none; background: #0b1929; border-left: 3px solid var(--good); padding: 10px 12px; margin-top: 9px; border-radius: 7px; color: #d5e6ff; }
+    .answer.show { display: block; }
+    .tab { display: none; }
+    .tab.active { display: block; }
+    .notice { background: #2b2418; border: 1px solid #68502b; color: #ffdda5; padding: 12px; border-radius: 12px; margin-bottom: 15px; }
+    footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 25px; }
+    @media (max-width: 760px) {
+      .span8, .span6, .span4 { grid-column: span 12; }
+      .wrap { padding-top: 16px; }
+      .stat { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">M</div>
+      <div><h1>VTU Maths Hub</h1><p>1st Year CSE · Calculus and Linear Algebra</p></div>
+    </div>
+    <span class="tag">2025 Scheme · 1BMATS101</span>
+  </header>
+  <div class="wrap">
+    <div class="notice"><b>Syllabus note:</b> This edition follows VTU 2025 Scheme course 1BMATS101. Verify the latest circulars and your college's teaching plan before exams. Questions below are practice material, not claimed to be official VTU previous-year questions.</div>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="active" data-tab="home">Dashboard</button>
+      <button data-tab="syllabus">Syllabus</button>
+      <button data-tab="bank">Question Bank</button>
+      <button data-tab="solver">Problem Workbench</button>
+      <button data-tab="quiz">Mock Test</button>
+      <button data-tab="labs">Maths Lab</button>
+    </nav>
+    <main>
+      <section id="home" class="tab active">
+        <div class="grid">
+          <div class="card span4"><div class="muted">Course</div><div class="stat">1BMATS101</div><div class="small">Calculus and Linear Algebra · Semester 1</div></div>
+          <div class="card span4"><div class="muted">Syllabus modules</div><div class="stat">5</div><div class="small">40 theory hours + 20 tutorial hours</div><p><button class="primary" onclick="go('syllabus')">Open full syllabus</button></p></div>
+          <div class="card span4"><div class="muted">Practice questions</div><div class="stat" id="qcount">20+</div><div class="small">With answer hints and solutions</div></div>
+          <div class="card span8"><h2>Your learning progress</h2><p class="muted">Mark a module complete in the syllabus as you finish studying it.</p><div id="progressList"></div></div>
+          <div class="card span4"><h2>Quick actions</h2><div class="row"><button class="primary" onclick="go('syllabus')">View syllabus</button><button onclick="go('bank')">Practice questions</button><button onclick="go('solver')">Solve a problem</button></div><p class="small">Your module completion is saved in this browser.</p></div>
+          <div class="card span12"><h2>Study strategy</h2><div class="grid"><div class="span4"><h3>Learn</h3><p class="muted">Read definitions, understand formulas and study one worked example.</p></div><div class="span4"><h3>Practice</h3><p class="muted">Attempt problems without looking at the answer first.</p></div><div class="span4"><h3>Review</h3><p class="muted">Revisit incorrect answers and practise timed questions.</p></div></div></div>
+        </div>
+      </section>
+      <section id="syllabus" class="tab">
+        <div class="card"><h2>Complete syllabus with worked lessons</h2><p class="muted">Expand a module, then open any topic for its explanation, formulas, and a worked problem solved step by step. Mark modules complete to update dashboard progress.</p><div id="syllabusList"></div></div>
+      </section>
+      <section id="bank" class="tab">
+        <div class="card"><h2>Question bank</h2><div class="row"><div><label class="small" for="moduleFilter">Filter by module</label><select id="moduleFilter"><option value="all">All modules</option><option value="1">Module 1 · Calculus</option><option value="2">Module 2 · Vector Calculus</option><option value="3">Module 3 · Linear systems and eigenvalues</option><option value="4">Module 4 · Vector spaces</option><option value="5">Module 5 · Linear transformations</option></select></div><div><label class="small" for="searchQ">Search questions</label><input id="searchQ" placeholder="Search a topic or question..."></div></div><div id="questionList"></div></div>
+      </section>
+      <section id="solver" class="tab">
+        <div class="grid">
+          <div class="card span6"><h2>Numerical workbench</h2><p class="muted">Choose a supported calculation. Enter values carefully.</p><label for="operation">Operation</label><select id="operation" onchange="solverFields()"><option value="partial">Partial derivatives (polynomial)</option><option value="gradient">Gradient of f(x,y,z)=ax^2+by^2+cz^2</option><option value="gauss">Solve 2x2 linear equations</option><option value="det">2x2 determinant and inverse</option><option value="eigen">Eigenvalues of a 2x2 matrix</option></select><div id="fields"></div><button class="primary" onclick="calculate()">Calculate</button><div id="result" class="answer show" style="margin-top:14px">Your result will appear here.</div></div>
+          <div class="card span6"><h2>How to use the workbench</h2><ul class="muted"><li>Partial derivatives: enter coefficients for f(x,y)=ax^2+bxy+cy^2+dx+ey.</li><li>Gradient: enter coefficients for f(x,y,z)=ax^2+by^2+cz^2.</li><li>Linear equations: enter ax+by=e and cx+dy=f.</li><li>Determinant/inverse: enter four matrix entries.</li><li>Eigenvalues: enter a 2x2 matrix; eigenvalues are found from its characteristic polynomial.</li></ul><p class="small">This is a numerical helper, not a general symbolic algebra engine. Show your derivation in exam answers.</p></div>
+          <div class="card span12"><h2>Worked example · Partial differentiation</h2><p>Let <b>f(x,y)=x^2+3xy+2y^2</b>.</p><p>Differentiate with respect to x, treating y as constant:</p><p class="pill">df/dx = 2x + 3y</p><p>Differentiate with respect to y, treating x as constant:</p><p class="pill">df/dy = 3x + 4y</p><p class="muted">At (1,2), the partial derivatives are 8 and 11 respectively.</p></div>
+        </div>
+      </section>
+      <section id="quiz" class="tab"><div class="card"><h2>Quick mock test</h2><p class="muted">10 questions · one mark each · instant feedback.</p><div id="quizArea"></div><button class="primary" onclick="startQuiz()">Start / Restart test</button><div id="quizResult" style="margin-top:12px"></div></div></section>
+      <section id="labs" class="tab"><div class="card"><h2>Suggested mathematics lab activities</h2><p class="muted">Use Python, Scilab, MATLAB, Mathematica or another approved tool as directed by your faculty.</p><ol id="labList"></ol></div></section>
+    </main>
+    <footer>VTU Maths Hub · Independent study companion · Not an official VTU application</footer>
+  </div>
+  <script>
+    const modules = [
+      {n:1,title:"Calculus",topics:["Partial differentiation","Total derivative","Differentiation of composite functions","Jacobian","Taylor's and Maclaurin's series expansion for two variables (statement)","Maxima and minima of functions of two variables"],focus:"Build skills in multivariable differentiation, Jacobians and optimization."},
+      {n:2,title:"Vector Calculus",topics:["Scalar and vector fields","Gradient and directional derivatives","Divergence and curl with physical interpretation","Solenoidal and irrotational vector fields","Scalar potential","Introduction to polar coordinates and polar curves","Curvilinear coordinates: scale factors and base vectors","Cylindrical and spherical polar coordinates","Cartesian/curvilinear transformations and orthogonality"],focus:"Understand vector fields and compute grad, div and curl."},
+      {n:3,title:"System of Linear Equations, Eigenvalues and Eigenvectors",topics:["Elementary row transformations","Echelon form and rank of a matrix","Consistency and solution of linear systems","Gauss elimination method","Gauss-Jordan method","Application: traffic flow","Eigenvalues and eigenvectors","Diagonalization and modal matrix"],focus:"Solve linear systems and analyse matrix eigenstructure."},
+      {n:4,title:"Vector Space",topics:["Vector spaces: definitions and examples","Subspaces: definitions and examples","Linear combinations and linear span","Linear independence and dependence","Basis and dimension","Row space and column space","Coordinate vectors","Inner products and orthogonality"],focus:"Identify vector spaces, bases, dimensions and orthogonality."},
+      {n:5,title:"Linear Transformation",topics:["Definition and examples","Algebra of linear transformations","Matrix of a linear transformation","Singular and non-singular transformations","Invertible linear transformations","Rank and nullity","Rank-Nullity theorem"],focus:"Represent linear maps using matrices and apply rank-nullity."}
+    ];
+    const lessonDetails = {
+      1: [
+        {explanation:"A partial derivative measures how a multivariable function changes with one variable while every other variable is held constant.",formulas:"For z=f(x,y): f_x = partial f/partial x and f_y = partial f/partial y. Use the ordinary power rule on the variable being differentiated; treat the other variable as a constant.",problem:"Find both first partial derivatives of f(x,y)=x^2 y+3xy^2, then evaluate them at (1,2).",steps:["For f_x, hold y fixed: derivative of x^2 y is 2xy; derivative of 3xy^2 is 3y^2. Therefore f_x=2xy+3y^2.","For f_y, hold x fixed: derivative of x^2 y is x^2; derivative of 3xy^2 is 6xy. Therefore f_y=x^2+6xy.","At (1,2), f_x=2(1)(2)+3(2^2)=4+12=16.","At (1,2), f_y=(1^2)+6(1)(2)=1+12=13."],answer:"f_x(1,2)=16 and f_y(1,2)=13."},
+        {explanation:"The total derivative tracks the full change in a dependent quantity when its independent variables themselves depend on a parameter. It combines all indirect paths of change.",formulas:"If z=f(x,y), x=x(t), y=y(t), then dz/dt=f_x(dx/dt)+f_y(dy/dt). For a small change, dz is approximately f_x dx+f_y dy.",problem:"Let z=x^2+xy+y^2, x=t, y=2t+1. Find dz/dt at t=1.",steps:["At t=1, x=1 and y=3; also dx/dt=1 and dy/dt=2.","Differentiate z partially: f_x=2x+y and f_y=x+2y.","Evaluate the partials at (1,3): f_x=2(1)+3=5; f_y=1+2(3)=7.","Apply the chain rule: dz/dt=5(1)+7(2)=5+14=19."],answer:"dz/dt=19 at t=1."},
+        {explanation:"For a composite function, differentiate the outer function first, then multiply by the derivative of its inner function. With several variables, apply this chain rule along each dependency path.",formulas:"If z=F(u) and u=u(x,y), then z_x=F'(u)u_x and z_y=F'(u)u_y. If z=F(u,v), then z_x=F_u u_x+F_v v_x.",problem:"Let z=(x^2+y^2)^3. Find z_x and z_y, then evaluate at (1,2).",steps:["Set u=x^2+y^2, so z=u^3.","Outer derivative: dz/du=3u^2. Inner derivatives: u_x=2x and u_y=2y.","Chain rule gives z_x=3u^2(2x)=6x(x^2+y^2)^2.","Similarly z_y=6y(x^2+y^2)^2. At (1,2), x^2+y^2=5, so z_x=6(1)(25)=150 and z_y=6(2)(25)=300."],answer:"z_x(1,2)=150 and z_y(1,2)=300."},
+        {explanation:"A Jacobian is a determinant of first partial derivatives. It describes local area or volume scaling when changing variables and is also used to test local invertibility.",formulas:"For u=u(x,y), v=v(x,y): J=partial(u,v)/partial(x,y)=u_x v_y-u_y v_x. For an inverse change of variables, the inverse Jacobian is 1/J when J is nonzero.",problem:"Find partial(u,v)/partial(x,y) for u=x^2-y^2 and v=2xy at (1,2).",steps:["Compute u_x=2x and u_y=-2y.","Compute v_x=2y and v_y=2x.","At (1,2), these are u_x=2, u_y=-4, v_x=4, v_y=2.","Form the determinant: J=u_x v_y-u_y v_x=(2)(2)-(-4)(4)=4+16=20."],answer:"The Jacobian at (1,2) is 20, so the transformation is locally invertible there."},
+        {explanation:"The two-variable Taylor series approximates a smooth function near a centre (a,b). The first terms give a local polynomial; the Maclaurin series is the special case (a,b)=(0,0).",formulas:"f(a+h,b+k) is approximately f+f_x h+f_y k+(1/2)(f_xx h^2+2f_xy hk+f_yy k^2), with derivatives evaluated at (a,b).",problem:"Use the degree-two Maclaurin polynomial for f(x,y)=e^x cos(y) to estimate f(0.1,0.2).",steps:["At (0,0), f=1, f_x=1 and f_y=0.","Second derivatives at (0,0): f_xx=1, f_xy=0 and f_yy=-1.","Substitute into the degree-two formula: f(x,y) is approximately 1+x+(x^2-y^2)/2.","At (0.1,0.2): 1+0.1+(0.01-0.04)/2=1.1-0.015=1.085."],answer:"The degree-two estimate is f(0.1,0.2) approximately 1.085. Higher-order terms improve the approximation."},
+        {explanation:"A stationary point occurs where both first partial derivatives vanish. The second derivative test classifies it using the Hessian determinant D=f_xx f_yy-(f_xy)^2.",formulas:"At f_x=f_y=0: D>0 and f_xx>0 gives a local minimum; D>0 and f_xx<0 gives a local maximum; D<0 gives a saddle; D=0 is inconclusive.",problem:"Find and classify the stationary point of f=x^2+y^2-4x-6y.",steps:["Set f_x=2x-4=0, giving x=2; set f_y=2y-6=0, giving y=3.","Second derivatives are f_xx=2, f_yy=2 and f_xy=0.","Compute D=(2)(2)-0^2=4>0. Since f_xx=2>0, the point is a local minimum.","Evaluate f(2,3)=4+9-8-18=-13."],answer:"There is a local minimum at (2,3), with value -13."}
+      ],
+      2: [
+        {explanation:"A scalar field assigns one number to each point, such as temperature. A vector field assigns a vector to each point, such as fluid velocity or force.",formulas:"Scalar field: phi(x,y,z) in R. Vector field: F(x,y,z)=P i+Q j+R k.",problem:"At (1,2), evaluate the scalar field phi=x^2+y^2 and vector field F=(-y,x).",steps:["For the scalar field, substitute x=1,y=2: phi=1^2+2^2=5.","For the vector field, substitute the same point: F=(-2,1).","The scalar gives a magnitude-like value at the point; the vector gives components and direction."],answer:"phi(1,2)=5 and F(1,2)=(-2,1)."},
+        {explanation:"The gradient points in the direction of steepest increase of a scalar field. A directional derivative measures the rate of change along a specified unit direction.",formulas:"grad(phi)=(phi_x,phi_y,phi_z). For unit vector u, D_u phi=grad(phi) dot u. If direction a is not unit length, use u=a/|a|.",problem:"For phi=x^2 y+z, find the directional derivative at (1,2,0) toward a=(2,0,1).",steps:["Differentiate: grad(phi)=(2xy,x^2,1).","At (1,2,0), grad(phi)=(4,1,1).","Normalize the direction: |a|=sqrt(2^2+0^2+1^2)=sqrt(5), so u=(2,0,1)/sqrt(5).","Take the dot product: D_u phi=(4,1,1) dot (2,0,1)/sqrt(5)=(8+0+1)/sqrt(5)."],answer:"The directional derivative is 9/sqrt(5)."},
+        {explanation:"Divergence measures local source or sink strength. Curl measures local rotation. Their values and directions help interpret how a vector field behaves.",formulas:"For F=(P,Q,R), div F=P_x+Q_y+R_z. curl F=(R_y-Q_z, P_z-R_x, Q_x-P_y).",problem:"For F=(x^2,y^2,z^2), find divergence and curl at (1,0,2).",steps:["Here P=x^2, Q=y^2, R=z^2.","Divergence: P_x=2x, Q_y=2y, R_z=2z, so div F=2x+2y+2z.","At (1,0,2), div F=2+0+4=6.","Every cross-partial in the curl is zero, so curl F=(0,0,0)."],answer:"At (1,0,2), div F=6 and curl F=0."},
+        {explanation:"A solenoidal field has no local net source or sink. An irrotational field has no local rotation. These are separate conditions: one does not automatically imply the other.",formulas:"Solenoidal: div F=0. Irrotational: curl F=0. For F=(P,Q,R), compute using the divergence and curl formulas.",problem:"Classify F=(y,z,x) as solenoidal, irrotational, both, or neither.",steps:["Set P=y, Q=z and R=x.","Divergence is P_x+Q_y+R_z=0+0+0=0, so F is solenoidal.","Curl is (R_y-Q_z, P_z-R_x, Q_x-P_y)=(0-1,0-1,0-1)=(-1,-1,-1).","Because curl F is not zero, the field is not irrotational."],answer:"F is solenoidal but not irrotational."},
+        {explanation:"A scalar potential phi for F satisfies F=grad(phi). Finding one is equivalent to integrating the components consistently; in a simply connected region, curl F=0 is a useful test for existence.",formulas:"If F=(P,Q,R), seek phi with phi_x=P, phi_y=Q and phi_z=R. Integrate one component, then use the others to determine the functions of remaining variables.",problem:"Find a potential for F=(2xy, x^2+2z, 2y).",steps:["Integrate phi_x=2xy with respect to x: phi=x^2 y+g(y,z).","Differentiate with respect to y: phi_y=x^2+g_y. Match Q=x^2+2z, so g_y=2z and g=2yz+h(z).","Now phi=x^2 y+2yz+h(z). Differentiate with respect to z: phi_z=2y+h'(z).","Match R=2y, giving h'(z)=0; choose h=0."],answer:"One scalar potential is phi=x^2 y+2yz (plus any constant)."},
+        {explanation:"Polar coordinates locate a point by its distance r from the origin and angle theta from the positive x-axis. They are useful for circles and problems with radial symmetry.",formulas:"x=r cos(theta), y=r sin(theta), r=sqrt(x^2+y^2), tan(theta)=y/x with the correct quadrant. A circle centred at the origin has r=constant.",problem:"Convert x^2+y^2=4 to polar form, then find x and y when r=2 and theta=pi/3.",steps:["Use x^2+y^2=r^2, so the equation becomes r^2=4.","Since r is a distance, r=2.","At theta=pi/3, x=2 cos(pi/3)=2(1/2)=1.","Also y=2 sin(pi/3)=2(sqrt(3)/2)=sqrt(3)."],answer:"The curve is the circle r=2; the requested point is (1,sqrt(3))."},
+        {explanation:"Curvilinear coordinates use position-dependent directions. Scale factors convert coordinate changes into physical distances; base vectors describe the local directions.",formulas:"In plane polar coordinates, h_r=1 and h_theta=r. The unit base vectors are e_r=(cos(theta),sin(theta)) and e_theta=(-sin(theta),cos(theta)); ds^2=dr^2+r^2 d(theta)^2.",problem:"At r=2, estimate the distance moved by changing theta by 0.1 radians while r stays fixed.",steps:["For a small coordinate change, ds^2=dr^2+r^2 d(theta)^2.","Here dr=0, r=2 and d(theta)=0.1.","Thus ds=sqrt(0+2^2(0.1)^2)=sqrt(0.04)=0.2."],answer:"The arc distance is 0.2 units."},
+        {explanation:"Cylindrical coordinates extend plane polar coordinates with height z. Spherical coordinates use distance rho, polar angle theta measured from the positive z-axis, and azimuth phi in the xy-plane.",formulas:"Cylindrical: x=r cos(phi), y=r sin(phi), z=z. Spherical: x=rho sin(theta) cos(phi), y=rho sin(theta) sin(phi), z=rho cos(theta).",problem:"Convert cylindrical coordinates (r=2, phi=pi/3, z=3) to Cartesian. Also evaluate spherical coordinates (rho=2, theta=pi/3, phi=pi/4).",steps:["Cylindrical: x=2cos(pi/3)=1; y=2sin(pi/3)=sqrt(3); z=3.","Spherical: x=2(sqrt(3)/2)(sqrt(2)/2)=sqrt(6)/2.","Similarly y=sqrt(6)/2.","And z=2cos(pi/3)=1."],answer:"The cylindrical point is (1,sqrt(3),3). The spherical point is (sqrt(6)/2,sqrt(6)/2,1)."},
+        {explanation:"A coordinate transformation expresses the same point in another coordinate system. Orthogonal coordinates have mutually perpendicular coordinate directions; this makes distance and differential formulas simpler.",formulas:"For plane polar coordinates, x=r cos(theta), y=r sin(theta). The unit directions e_r and e_theta are orthogonal because e_r dot e_theta=0.",problem:"Convert (x,y)=(1,sqrt(3)) to polar coordinates and verify the local directions are perpendicular at theta=pi/3.",steps:["Compute r=sqrt(x^2+y^2)=sqrt(1+3)=2.","The point is in quadrant I and tan(theta)=sqrt(3), so theta=pi/3.","At this angle e_r=(1/2,sqrt(3)/2) and e_theta=(-sqrt(3)/2,1/2).","Their dot product is (1/2)(-sqrt(3)/2)+(sqrt(3)/2)(1/2)=0."],answer:"The point is (r,theta)=(2,pi/3); the coordinate directions are orthogonal."}
+      ],
+      3: [
+        {explanation:"Elementary row operations change a system's matrix without changing its solution set: swap rows, multiply a row by a nonzero constant, or add a multiple of one row to another.",formulas:"R_i <-> R_j; R_i -> c R_i (c nonzero); R_i -> R_i+c R_j. Apply the same operation to the entire augmented row.",problem:"Use row operations to solve x+2y=5 and 3x+4y=11.",steps:["Write the augmented matrix [[1,2|5],[3,4|11]].","Apply R2 -> R2-3R1 to get [[1,2|5],[0,-2|-4]].","Apply R2 -> (-1/2)R2 to get [[1,2|5],[0,1|2]].","Apply R1 -> R1-2R2 to get [[1,0|1],[0,1|2]]."],answer:"x=1 and y=2."},
+        {explanation:"Row echelon form has zero rows at the bottom and each nonzero row's leading entry to the right of the leading entry above. The rank is the number of pivots (nonzero rows in echelon form).",formulas:"rank(A)=number of pivot positions. Row operations preserve rank.",problem:"Find the rank of A=[[1,2,3],[2,4,6],[1,1,1]].",steps:["Use R2 -> R2-2R1, giving row 2=[0,0,0].","Use R3 -> R3-R1, giving row 3=[0,-1,-2].","Swap rows 2 and 3 to place the zero row last.","There are two nonzero rows and two pivots."],answer:"rank(A)=2."},
+        {explanation:"A linear system is consistent if it has at least one solution. Compare the coefficient matrix A with the augmented matrix [A|b] after row reduction.",formulas:"Consistency criterion: rank(A)=rank([A|b]). If this common rank equals the number n of unknowns, the solution is unique; if it is less than n, there are infinitely many solutions.",problem:"Classify the system x+y=2, 2x+2y=4.",steps:["The second equation is exactly twice the first, so row reduction gives one independent equation.","The coefficient rank is 1 and the augmented rank is also 1, so the system is consistent.","There are n=2 unknowns and rank 1<2, so one variable is free.","Set y=t; then x=2-t for any real t."],answer:"The system has infinitely many solutions: (x,y)=(2-t,t)."},
+        {explanation:"Gaussian elimination uses forward row operations to reach echelon form, then back-substitution finds the unknowns.",formulas:"For an upper-triangular system, solve the last equation first, then substitute upward. Never divide by a zero pivot; swap rows if a suitable nonzero pivot exists.",problem:"Solve 2x+y=5 and x-y=1 using elimination.",steps:["Write the augmented matrix [[2,1|5],[1,-1|1]] and swap rows: [[1,-1|1],[2,1|5]].","Apply R2 -> R2-2R1: [[1,-1|1],[0,3|3]].","The second row gives 3y=3, hence y=1.","Substitute into x-y=1: x-1=1, so x=2."],answer:"x=2 and y=1."},
+        {explanation:"Gauss-Jordan elimination continues row reduction until the coefficient side is the identity matrix. The right side then directly contains the solution.",formulas:"Reduced row echelon form has a leading 1 in every pivot column and zeros above and below each pivot.",problem:"Solve 2x+y=5 and x-y=1 using Gauss-Jordan elimination.",steps:["Start with [[2,1|5],[1,-1|1]] and swap rows: [[1,-1|1],[2,1|5]].","Apply R2 -> R2-2R1: [[1,-1|1],[0,3|3]].","Apply R2 -> (1/3)R2: [[1,-1|1],[0,1|1]].","Apply R1 -> R1+R2: [[1,0|2],[0,1|1]]."],answer:"x=2 and y=1."},
+        {explanation:"Traffic-flow models apply conservation at each junction: total flow entering equals total flow leaving, assuming no accumulation at the junction. Flow rates become linear equations.",formulas:"At a steady junction: sum of inflows=sum of outflows. Add measured flow constraints to form Ax=b, then solve while checking that rates are nonnegative.",problem:"Two outgoing roads carry x and y vehicles per hour. Their total is 120, and road x carries 20 more vehicles per hour than road y. Find the rates.",steps:["Total-flow equation: x+y=120.","Difference equation: x-y=20.","Add the equations: 2x=140, so x=70.","Substitute into x+y=120: y=120-70=50."],answer:"Road x carries 70 vehicles/hour and road y carries 50 vehicles/hour."},
+        {explanation:"An eigenvector is a nonzero direction unchanged by a matrix apart from scaling. The scale factor is its eigenvalue.",formulas:"Av=lambda v with v nonzero. Eigenvalues satisfy det(A-lambda I)=0; after finding lambda, solve (A-lambda I)v=0.",problem:"Find eigenvalues and eigenvectors of A=[[2,1],[1,2]].",steps:["Compute det(A-lambda I)=(2-lambda)^2-1=lambda^2-4lambda+3.","Factor: (lambda-3)(lambda-1)=0, so lambda=3 or lambda=1.","For lambda=3, solve [[-1,1],[1,-1]]v=0; choose v=(1,1).","For lambda=1, solve [[1,1],[1,1]]v=0; choose v=(1,-1)."],answer:"Eigenpairs are lambda=3 with v=(1,1), and lambda=1 with v=(1,-1)."},
+        {explanation:"A matrix is diagonalizable when it has enough linearly independent eigenvectors to form a basis. In that basis the matrix acts by scaling each eigenvector separately.",formulas:"A=PDP^(-1), where columns of P are independent eigenvectors and D contains their eigenvalues in matching order.",problem:"Diagonalize A=[[2,1],[1,2]] using its eigenpairs.",steps:["Use v1=(1,1) for lambda1=3 and v2=(1,-1) for lambda2=1.","Form P=[[1,1],[1,-1]] and D=[[3,0],[0,1]].","Compute det(P)=-2, so P^(-1)=(1/2)[[1,1],[1,-1]].","The decomposition is A=PDP^(-1); multiplying these matrices returns [[2,1],[1,2]]."],answer:"P=[[1,1],[1,-1]], D=diag(3,1), and A=PDP^(-1)."}
+      ],
+      4: [
+        {explanation:"A vector space is a set where vectors can be added and scaled while staying in the set, and the usual vector-space laws hold. Vectors need not be arrows; polynomials and matrices can also be vectors.",formulas:"Closure requirements include u+v in V and c u in V for all u,v in V and scalars c; the zero vector and additive inverses must also belong to V.",problem:"Show that the polynomials of degree at most one form a vector space under ordinary addition and scalar multiplication.",steps:["Write arbitrary elements as p=a+bx and q=c+dx.","Their sum is p+q=(a+c)+(b+d)x, still degree at most one.","For any scalar k, kp=ka+(kb)x, also degree at most one.","The zero polynomial and additive inverse -p are in the set; the remaining laws follow from real-number arithmetic."],answer:"The set P1 is a vector space over the real numbers."},
+        {explanation:"A subspace is a subset of a vector space that is itself a vector space under the same operations. A quick test checks zero membership and closure under linear combinations.",formulas:"W is a subspace if 0 is in W and for every u,v in W and scalars a,b, the combination au+bv is in W.",problem:"Show W={(x,y) in R^2 : y=2x} is a subspace.",steps:["The zero vector (0,0) satisfies 0=2(0), so it belongs to W.","Take u=(s,2s) and v=(t,2t) in W.","For scalars a,b, au+bv=(as+bt,2as+2bt)=(q,2q), where q=as+bt.","This result still satisfies second coordinate=2 times first, so it lies in W."],answer:"W is a subspace of R^2."},
+        {explanation:"A linear combination is a sum of scalar multiples. The span of vectors is the set of every linear combination and is the smallest subspace containing those vectors.",formulas:"span{v1,...,vk}={c1v1+...+ckvk : ci are scalars}. To test membership, solve [v1 ... vk]c=v.",problem:"Express (4,2) as a linear combination of (1,1) and (1,-1).",steps:["Set a(1,1)+b(1,-1)=(4,2).","Compare components: a+b=4 and a-b=2.","Add the equations: 2a=6, so a=3.","Then b=1; check (3,3)+(1,-1)=(4,2)."],answer:"(4,2)=3(1,1)+1(1,-1), so it belongs to their span."},
+        {explanation:"Vectors are linearly independent if the only combination equal to zero uses all zero coefficients. Otherwise they are dependent.",formulas:"c1v1+...+ckvk=0 has only c1=...=ck=0 iff the vectors are independent. For two vectors in R^2, a nonzero 2x2 determinant proves independence.",problem:"Test whether v1=(1,2) and v2=(3,4) are linearly independent.",steps:["Form the matrix with these vectors as columns: [[1,3],[2,4]].","Compute its determinant: 1(4)-3(2)=4-6=-2.","Since the determinant is nonzero, the columns are independent.","Equivalently, c1(1,2)+c2(3,4)=0 has only the zero solution."],answer:"The vectors are linearly independent."},
+        {explanation:"A basis is a linearly independent set that spans the whole space. The dimension is the number of vectors in any basis of a finite-dimensional space.",formulas:"For two vectors in R^2, nonzero determinant means they are independent and hence form a basis. dim(R^n)=n.",problem:"Show that B={(1,1),(1,-1)} is a basis for R^2 and state the dimension.",steps:["Use the vectors as columns: [[1,1],[1,-1]].","Its determinant is (1)(-1)-(1)(1)=-2, which is nonzero.","Thus the vectors are independent; two independent vectors in R^2 also span R^2.","There are two vectors in the basis."],answer:"B is a basis and dim(R^2)=2."},
+        {explanation:"The row space is spanned by the rows of a matrix; the column space is spanned by its columns. Their dimensions are equal to the matrix rank, though the spaces themselves live in different coordinate spaces.",formulas:"Row space subset R^n; column space subset R^m for an m by n matrix. rank(A)=dim(row space)=dim(column space).",problem:"Find bases for the row and column spaces of A=[[1,2],[2,4]].",steps:["Reduce rows: R2 -> R2-2R1, giving [[1,2],[0,0]].","The nonzero reduced row (1,2) is a basis for the row space.","The original columns are c1=(1,2) and c2=(2,4)=2c1.","Thus c1=(1,2) is a basis for the column space."],answer:"A row-space basis is {(1,2)}; a column-space basis is {(1,2)}; the rank is 1."},
+        {explanation:"Coordinates describe a vector as coefficients relative to an ordered basis. Changing basis changes the coordinate list, not the underlying vector.",formulas:"If B=(b1,...,bn), solve v=c1b1+...+cnbn. Then [v]_B=(c1,...,cn)^T.",problem:"Find the coordinates of v=(5,1) in the ordered basis B=((1,1),(1,-1)).",steps:["Set a(1,1)+b(1,-1)=(5,1).","Equate components: a+b=5 and a-b=1.","Add: 2a=6, so a=3; subtract: 2b=4, so b=2.","Check 3(1,1)+2(1,-1)=(5,1)."],answer:"The coordinate vector is [v]_B=(3,2)^T."},
+        {explanation:"An inner product generalizes the dot product and defines lengths and angles. Orthogonal vectors have zero inner product; an orthogonal nonzero set is automatically independent.",formulas:"In R^n, u dot v=sum(u_i v_i), ||u||=sqrt(u dot u), and cos(theta)=(u dot v)/(||u||||v||). Projection of v onto nonzero u is ((v dot u)/(u dot u))u.",problem:"For u=(1,2) and v=(2,-1), check orthogonality and find the projection of v onto u.",steps:["Compute u dot v=1(2)+2(-1)=2-2=0.","Since the dot product is zero, u and v are orthogonal.","Projection formula: proj_u(v)=((v dot u)/(u dot u))u.","The numerator is 0 and denominator is 1^2+2^2=5, so the projection is (0/5)u=(0,0)."],answer:"u and v are orthogonal, and proj_u(v)=(0,0)."}
+      ],
+      5: [
+        {explanation:"A linear transformation preserves vector addition and scalar multiplication. Its domain and codomain are vector spaces; matrices provide a concrete representation in chosen bases.",formulas:"T(u+v)=T(u)+T(v) and T(cu)=cT(u). Equivalently, T(au+bv)=aT(u)+bT(v).",problem:"Check that T(x,y)=(2x-y,x+3y) is linear and find T(1,2).",steps:["Write T(x,y) as (2x-y,x+3y), a combination of x and y with no constant terms.","For inputs u,v, distributing the coefficients gives T(u+v)=T(u)+T(v).","Multiplying both input coordinates by c gives T(cu)=cT(u).","Evaluate T(1,2)=(2(1)-2,1+3(2))=(0,7)."],answer:"T is linear and T(1,2)=(0,7)."},
+        {explanation:"Transformations can be added, scaled, and composed when their domains and codomains match. Composition order matters: (T o S)(v)=T(S(v)).",formulas:"(T+S)(v)=T(v)+S(v); (cT)(v)=cT(v); (T o S)(v)=T(S(v)).",problem:"Let T(x,y)=(x,y) and S(x,y)=(y,x). Find (T+S)(x,y) and (T o S)(x,y).",steps:["T is the identity map, so T(x,y)=(x,y).","Add componentwise: (T+S)(x,y)=(x,y)+(y,x)=(x+y,x+y).","Apply S first: S(x,y)=(y,x).","Then T(S(x,y))=(y,x), since T leaves its input unchanged."],answer:"(T+S)(x,y)=(x+y,x+y), while (T o S)(x,y)=(y,x)."},
+        {explanation:"The matrix of a linear map is formed by placing the images of the domain basis vectors into columns. This makes matrix multiplication reproduce the transformation.",formulas:"For standard basis e1,...,en, A=[T(e1) ... T(en)]. Then [T(v)]=A[v].",problem:"Find the standard matrix for T(x,y)=(2x-y,x+3y), then apply it to (1,2).",steps:["e1=(1,0), so T(e1)=(2,1); this is column 1.","e2=(0,1), so T(e2)=(-1,3); this is column 2.","Therefore A=[[2,-1],[1,3]].","Multiply A(1,2)^T=(2-2,1+6)^T=(0,7)^T."],answer:"The matrix is [[2,-1],[1,3]], and T(1,2)=(0,7)."},
+        {explanation:"A square matrix is nonsingular when it has an inverse; it is singular when it does not. Determinants detect this, and the kernel reveals lost directions.",formulas:"For a 2x2 matrix A=[[a,b],[c,d]], det(A)=ad-bc. det(A) nonzero iff A is nonsingular; det(A)=0 iff singular.",problem:"Classify A=[[1,2],[2,4]] and B=[[1,2],[0,1]].",steps:["For A, det(A)=1(4)-2(2)=0, so A is singular.","Indeed, the second row is twice the first, so information is lost.","For B, det(B)=1(1)-2(0)=1, so B is nonsingular.","A nonsingular square matrix has an inverse; its columns are independent."],answer:"A is singular; B is nonsingular."},
+        {explanation:"An invertible transformation has a two-sided inverse: it undoes the original map. In equal finite dimensions, invertibility is equivalent to a nonzero determinant and a trivial kernel.",formulas:"T^(-1)(T(v))=v. For a 2x2 matrix, A^(-1)=(1/(ad-bc))[[d,-b],[-c,a]] when ad-bc is nonzero.",problem:"Find the inverse of T(x,y)=(2x-y,x+y) and use it to recover (x,y) from output (3,5).",steps:["The matrix is A=[[2,-1],[1,1]], with determinant 2(1)-(-1)(1)=3.","Use the inverse formula: A^(-1)=(1/3)[[1,1],[-1,2]].","Apply it to (3,5): x=(3+5)/3=8/3; y=(-3+10)/3=7/3.","Check: T(8/3,7/3)=(16/3-7/3,8/3+7/3)=(3,5)."],answer:"T is invertible, and the input producing (3,5) is (8/3,7/3)."},
+        {explanation:"Rank counts independent output directions; nullity counts independent input directions sent to zero. The kernel is the solution set of Av=0.",formulas:"For matrix A with n columns: nullity(A)=dim(kernel A). Rank-nullity gives n=rank(A)+nullity(A).",problem:"For T(x,y,z)=(x+y,y+z), find its rank, nullity, and kernel.",steps:["The matrix is A=[[1,1,0],[0,1,1]]. Its two rows are independent, so rank(A)=2.","Solve T(x,y,z)=(0,0): x+y=0 and y+z=0.","Let y=t. Then x=-t and z=-t, so (x,y,z)=t(-1,1,-1).","The kernel has one free parameter, so nullity(A)=1."],answer:"rank(T)=2, nullity(T)=1, and ker(T)=span{(-1,1,-1)}."},
+        {explanation:"The rank-nullity theorem accounts for every dimension in the domain: some independent directions survive under T (rank), and the rest collapse to zero (nullity).",formulas:"For a linear map T:V->W with finite-dimensional V, dim(V)=rank(T)+nullity(T).",problem:"Verify rank-nullity for T:R^3->R^2, T(x,y,z)=(x+y,y+z).",steps:["The domain is R^3, so dim(V)=3.","Its matrix [[1,1,0],[0,1,1]] has two independent rows, hence rank(T)=2.","Solving T(x,y,z)=0 gives (x,y,z)=t(-1,1,-1), so the kernel has dimension 1.","Add the two dimensions: rank(T)+nullity(T)=2+1=3=dim(V)."],answer:"The theorem is verified: 3=2+1."}
+      ]
+    };
+    const questions = [
+      [1,"Find df/dx and df/dy for f=x^2+3xy+2y^2.","df/dx=2x+3y; df/dy=3x+4y."],
+      [1,"For u=x^2y+xy^2, find du/dx.","Treat y as constant: du/dx=2xy+y^2."],
+      [1,"Find the Jacobian of u=x+y and v=x-y with respect to x,y.","J = |1 1; 1 -1| = -2."],
+      [1,"State the condition for a stationary point of f(x,y).","Set fx=0 and fy=0, then use the second derivative test to classify it."],
+      [2,"Find grad phi for phi=x^2+y^2+z^2.","grad phi = (2x, 2y, 2z)."],
+      [2,"Find div F for F=(x,y,z).","div F=dx/dx+dy/dy+dz/dz=3."],
+      [2,"What is an irrotational vector field?","A vector field with curl F=0 in the region considered."],
+      [2,"What is a solenoidal vector field?","A vector field with div F=0."],
+      [3,"Find the rank of [[1,2],[2,4]].","The second row is twice the first; rank=1."],
+      [3,"Solve x+y=5 and x-y=1.","Adding gives 2x=6, so x=3 and y=2."],
+      [3,"What is an eigenvalue of a square matrix A?","A scalar lambda for which Av=lambda v for some nonzero vector v."],
+      [3,"Find eigenvalues of diag(2,3).","The eigenvalues are 2 and 3."],
+      [4,"Define a subspace.","A nonempty subset of a vector space closed under vector addition and scalar multiplication."],
+      [4,"Are (1,0) and (0,1) linearly independent in R2?","Yes. They form the standard basis."],
+      [4,"What is the dimension of R3?","3; its standard basis contains three vectors."],
+      [4,"Define the span of a set of vectors.","The set of all linear combinations of those vectors."],
+      [5,"Define a linear transformation T.","A map satisfying T(u+v)=T(u)+T(v) and T(cv)=cT(v)."],
+      [5,"What is the kernel (null space) of T?","The set of all vectors v in the domain for which T(v)=0."],
+      [5,"State the rank-nullity theorem.","For finite-dimensional V: dim(V)=rank(T)+nullity(T)."],
+      [5,"When is a linear transformation invertible?","When it is bijective; in finite equal dimensions this is equivalent to a nonsingular matrix."]
+    ];
+    const labs = ["Find partial derivatives and Jacobian","Expand functions using Taylor's and Maclaurin's series","Find gradient, divergence and curl","Find rank and reduced echelon form; solve systems using Gauss elimination","Solve systems using Gauss-Seidel method","Determine eigenvalues and eigenvectors","Test linear independence and dependence","Find basis and dimension","Find range space and null space of a linear transformation","Verify the Rank-Nullity theorem"];
+    const $ = id => document.getElementById(id);
+    function go(id) {
+      document.querySelectorAll(".tab").forEach(section => section.classList.toggle("active", section.id === id));
+      document.querySelectorAll(".nav button").forEach(button => button.classList.toggle("active", button.dataset.tab === id));
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+    document.querySelectorAll(".nav button").forEach(button => button.addEventListener("click", () => go(button.dataset.tab)));
+    function makePracticeProblems(moduleNumber, topicIndex) {
+      const builders = {
+        "1:0": n => {
+          const a=n, b=n+1, x=1, y=2;
+          return {problem:`For f=${a}x^2y+${b}xy^2, find f_x and f_y at (${x},${y}).`, formula:"f_x = 2axy + by^2;  f_y = ax^2 + 2bxy.", steps:[`Hold y fixed: f_x=2(${a})xy+(${b})y^2.`,`Hold x fixed: f_y=(${a})x^2+2(${b})xy.`,`At (1,2), f_x=2(${a})(1)(2)+(${b})(4)=${2*a*y+b*y*y}.`,`At (1,2), f_y=${a}+2(${b})(1)(2)=${a+4*b}.`],answer:`f_x=${2*a*y+b*y*y}; f_y=${a+4*b}.`};
+        },
+        "1:1": n => {
+          const t=1, k=n, x=1, y=3;
+          return {problem:`Let z=x^2+${k}xy+y^2, x=t and y=2t+1. Find dz/dt at t=1.`, formula:"dz/dt = z_x(dx/dt) + z_y(dy/dt).", steps:[`At t=1: x=${x}, y=${y}, dx/dt=1 and dy/dt=2.`,`z_x=2x+${k}y=${2+k*3}; z_y=${k}x+2y=${k+6}.`,`Substitute: dz/dt=(${2+k*3})(1)+(${k+6})(2).`,`Add the contributions: ${2+3*k}+${2*k+12}=${5*k+14}.`],answer:`dz/dt=${5*k+14}.`};
+        },
+        "1:2": n => {
+          const x=1, y=2, u=x*x+y*y, power=n;
+          return {problem:`For z=(x^2+y^2)^${power}, find z_x and z_y at (1,2).`, formula:"If z=u^m, then dz/dx = m u^(m-1) u_x; here u=x^2+y^2.", steps:[`Set u=x^2+y^2; at (1,2), u=${u}.`,`u_x=2x and u_y=2y. Apply the chain rule: z_x=${power}u^${power-1}(2x), z_y=${power}u^${power-1}(2y).`,`At (1,2), z_x=2(${power})(${u}^${power-1})=${2*power*Math.pow(u,power-1)}.`,`At (1,2), z_y=4(${power})(${u}^${power-1})=${4*power*Math.pow(u,power-1)}.`],answer:`z_x=${2*power*Math.pow(u,power-1)} and z_y=${4*power*Math.pow(u,power-1)}.`};
+        },
+        "1:3": n => {
+          const x=1, y=2, k=n, jacobian=10*k;
+          return {problem:`For u=x^2-y^2 and v=${k}xy, find the Jacobian at (1,2).`, formula:"J = u_x v_y - u_y v_x.", steps:[`Differentiate: u_x=2x, u_y=-2y, v_x=${k}y and v_y=${k}x.`,`At (1,2): u_x=2, u_y=-4, v_x=${2*k}, v_y=${k}.`,`Substitute into the determinant: J=(2)(${k})-(-4)(${2*k}).`,`Evaluate: J=${2*k}+${8*k}=${jacobian}.`],answer:`The Jacobian is ${jacobian}.`};
+        },
+        "1:4": n => {
+          const x=n/100, y=2*n/100, estimate=1+x+(x*x-y*y)/2;
+          return {problem:`Use the degree-two Maclaurin polynomial of e^x cos(y) to estimate the value at x=${x.toFixed(2)}, y=${y.toFixed(2)}.`, formula:"e^x cos(y) ~= 1 + x + (x^2-y^2)/2 (terms of degree 0, 1 and 2).", steps:[`The constant term is 1 and the linear term is x.`,`The degree-two terms are x^2/2-y^2/2; there is no xy term.`,`Substitute: 1+${x.toFixed(2)}+(${(x*x).toFixed(4)}-${(y*y).toFixed(4)})/2.`,`Evaluate the polynomial: approximately ${estimate.toFixed(5)}.`],answer:`The degree-two estimate is ${estimate.toFixed(5)}.`};
+        },
+        "1:5": n => {
+          const x=n, y=n+1, value=-(x*x+y*y);
+          return {problem:`Classify the stationary point of f=x^2+y^2-${2*n}x-${2*(n+1)}y.`, formula:"f_x=f_y=0; D=f_xx f_yy-(f_xy)^2. If D>0 and f_xx>0, the point is a minimum.", steps:[`Set f_x=2x-${2*n}=0 and f_y=2y-${2*(n+1)}=0, giving (${x},${y}).`,`Second derivatives: f_xx=2, f_yy=2, f_xy=0.`,`D=(2)(2)-0^2=4>0 and f_xx=2>0, so this is a local minimum.`,`Substitution gives f(${x},${y})=${x*x}+${y*y}-${2*n}(${x})-${2*(n+1)}(${y})=${value}.`],answer:`A local minimum occurs at (${x},${y}) with value ${value}.`};
+        },
+        "2:0": n => {
+          return {problem:`At P=(${n},1,2), evaluate phi=x^2+y^2+z^2 and F=(y,-x,z).`, formula:"A scalar field returns a number; a vector field returns its component vector.", steps:[`For the scalar field: phi(P)=${n}^2+1^2+2^2=${n*n+5}.`,`For the vector field, substitute into each component: F(P)=(1,-${n},2).`,`The scalar value has no direction; F(P) has three components and a direction.`],answer:`phi(P)=${n*n+5}; F(P)=(1,-${n},2).`};
+        },
+        "2:1": n => {
+          const dot=2*n+12;
+          return {problem:`For phi=x^2+y^2+z^2 at P=(${n},1,2), find the directional derivative toward a=(1,2,2).`, formula:"grad(phi)=(2x,2y,2z); D_u(phi)=grad(phi) dot u, where u=a/|a|.", steps:[`grad(phi)(P)=(2${n},2,4).`,`|a|=sqrt(1^2+2^2+2^2)=3, so u=(1,2,2)/3.`,`Dot product: D_u(phi)=(2${n},2,4) dot (1,2,2)/3.`,`Therefore D_u(phi)=(2${n}+4+8)/3=${dot}/3.`],answer:`The directional derivative is ${dot}/3.`};
+        },
+        "2:2": n => {
+          const divergence=2*n;
+          return {problem:`For F=( ${n}x^2, ${n+1}yz, ${n+2}xy ), compute divergence and curl at (1,1,1).`, formula:"div F=P_x+Q_y+R_z; curl F=(R_y-Q_z, P_z-R_x, Q_x-P_y).", steps:[`Set P=${n}x^2, Q=${n+1}yz, R=${n+2}xy.`,`div F=2${n}x+0+0; at (1,1,1), div F=${divergence}.`,`curl F=((n+2)x-(n+1)y, 0-(n+2)y, 0-0).`,`At (1,1,1), curl F=(1,-${n+2},0).`],answer:`div F=${divergence}; curl F=(1,-${n+2},0).`};
+        },
+        "2:3": n => {
+          return {problem:`Classify F=( ${n}y, ${n}z, ${n}x ) as solenoidal and/or irrotational.`, formula:"Solenoidal means div F=0; irrotational means curl F=0.", steps:[`Let P=${n}y, Q=${n}z, R=${n}x.`,`div F=P_x+Q_y+R_z=0+0+0=0.`,`curl F=(R_y-Q_z,P_z-R_x,Q_x-P_y)=(0-${n},0-${n},0-${n}).`,`The divergence vanishes but the curl does not.`],answer:`The field is solenoidal, but not irrotational; curl F=(-${n},-${n},-${n}).`};
+        },
+        "2:4": n => {
+          return {problem:`Find a scalar potential for F=(2xy, x^2+${n}z, ${n}y).`, formula:"Seek phi such that grad(phi)=F, i.e. phi_x=P, phi_y=Q and phi_z=R.", steps:[`Integrate phi_x=2xy with respect to x: phi=x^2y+g(y,z).`,`Match phi_y=x^2+g_y with Q=x^2+${n}z, so g_y=${n}z and g=${n}yz+h(z).`,`Now phi_z=${n}y+h'(z); match R=${n}y, giving h'(z)=0.`,`Choose the arbitrary constant to be zero.`],answer:`A potential is phi=x^2y+${n}yz.`};
+        },
+        "2:5": n => {
+          return {problem:`Convert the circle x^2+y^2=${n*n} to polar form and find its point at theta=pi/3.`, formula:"x^2+y^2=r^2; x=r cos(theta); y=r sin(theta).", steps:[`Replace x^2+y^2 with r^2: r^2=${n*n}.`,`Because r is nonnegative, r=${n}.`,`x=${n}cos(pi/3)=${n}/2.`,`y=${n}sin(pi/3)=${n}sqrt(3)/2.`],answer:`The polar curve is r=${n}; the point is (${n}/2, ${n}sqrt(3)/2).`};
+        },
+        "2:6": n => {
+          return {problem:`In polar coordinates, find the arc length for r=${n} and a small angular change d(theta)=0.1 with dr=0.`, formula:"ds^2=dr^2+r^2 d(theta)^2; h_r=1 and h_theta=r.", steps:[`Set dr=0, r=${n}, d(theta)=0.1.`,`Substitute: ds^2=0+(${n})^2(0.1)^2.`,`Take the nonnegative square root: ds=${n}(0.1).`,`The unit directions e_r and e_theta remain perpendicular.`],answer:`ds=${(n*0.1).toFixed(1)} units.`};
+        },
+        "2:7": n => {
+          return {problem:`Convert cylindrical (r=${n}, phi=pi/3, z=${n+1}) and spherical (rho=${n}, theta=pi/3, phi=pi/4) coordinates to Cartesian.`, formula:"Cylindrical: (r cos(phi), r sin(phi), z). Spherical: (rho sin(theta)cos(phi), rho sin(theta)sin(phi), rho cos(theta)).", steps:[`Cylindrical x=${n}cos(pi/3)=${n}/2, y=${n}sin(pi/3)=${n}sqrt(3)/2, z=${n+1}.`,`Spherical x=${n}(sqrt(3)/2)(sqrt(2)/2)=${n}sqrt(6)/4.`,`Spherical y has the same factors, so y=${n}sqrt(6)/4.`,`Spherical z=${n}cos(pi/3)=${n}/2.`],answer:`Cylindrical gives (${n}/2, ${n}sqrt(3)/2, ${n+1}); spherical gives (${n}sqrt(6)/4, ${n}sqrt(6)/4, ${n}/2).`};
+        },
+        "2:8": n => {
+          return {problem:`Convert (x,y)=(${n},${n}sqrt(3)) to polar coordinates and check orthogonality.`, formula:"r=sqrt(x^2+y^2); x=r cos(theta); y=r sin(theta); e_r dot e_theta=0.", steps:[`r=sqrt(${n*n}+3${n*n})=2${n}.`,`tan(theta)=sqrt(3), and the point is in quadrant I, so theta=pi/3.`,`At theta=pi/3, e_r=(1/2,sqrt(3)/2), e_theta=(-sqrt(3)/2,1/2).`,`Their dot product is -sqrt(3)/4+sqrt(3)/4=0.`],answer:`(r,theta)=(2${n},pi/3), and the coordinate directions are orthogonal.`};
+        },
+        "3:0": n => {
+          return {problem:`Use row operations to solve x+2y=${3*n+2} and 3x+4y=${7*n+4}.`, formula:"Allowed operations: swap rows; multiply a row by a nonzero constant; add a multiple of one row to another.", steps:[`Write [[1,2|${3*n+2}],[3,4|${7*n+4}]].`,`Apply R2 -> R2-3R1 to get [[1,2|${3*n+2}],[0,-2|-${2*n+2}]].`,`Scale R2 by -1/2: [[1,2|${3*n+2}],[0,1|${n+1}]].`,`Apply R1 -> R1-2R2: x=${n}, y=${n+1}.`],answer:`x=${n}, y=${n+1}.`};
+        },
+        "3:1": n => {
+          return {problem:`Find the rank of A=[[1,${n},2],[2,${2*n},4],[0,1,1]].`, formula:"rank(A) is the number of pivots, equivalently the number of nonzero rows in echelon form.", steps:[`Apply R2 -> R2-2R1; row 2 becomes zero.`,`Row 1 begins with a pivot in column 1; row 3 is [0,1,1], with a pivot in column 2.`,`There are two nonzero independent rows in echelon form.`,`Thus there are two pivot columns.`],answer:"rank(A)=2."};
+        },
+        "3:2": n => {
+          const kind=n%3;
+          if(kind===0) return {problem:`Classify x+y=${n}, x-y=0.`,formula:"A system is consistent iff rank(A)=rank([A|b]); compare rank with the number of unknowns.",steps:[`The coefficient rows (1,1) and (1,-1) are independent, so rank(A)=2.`,`Elimination gives x=y and x+y=${n}.`,`Thus x=y=${n}/2, a unique solution.`,`The augmented rank is also 2.`],answer:`Consistent with the unique solution x=y=${n/2}.`};
+          if(kind===1) return {problem:`Classify x+y=${n}, 2x+2y=${2*n}.`,formula:"A system is consistent iff rank(A)=rank([A|b]); if the common rank is less than n, there are free variables.",steps:[`The second equation is twice the first, so one row reduces to zero.`,`rank(A)=rank([A|b])=1; therefore the system is consistent.`,`There are two unknowns but rank 1, leaving one free parameter.`,`Let y=t; then x=${n}-t.`],answer:`Infinitely many solutions: (x,y)=(${n}-t,t).`};
+          return {problem:`Classify x+y=${n}, 2x+2y=${2*n+1}.`,formula:"A system is inconsistent when row reduction gives [0 ... 0 | c] with c nonzero.",steps:[`Subtract twice the first equation from the second.`,`The left side becomes 0, while the right side is ${2*n+1}-2(${n})=1.`,`This gives the contradiction 0=1.`,`Equivalently, rank(A)=1 but rank([A|b])=2.`],answer:"The system is inconsistent and has no solution."};
+        },
+        "3:3": n => {
+          return {problem:`Solve 2x+y=${4*n} and x-y=-${n} by Gaussian elimination.`,formula:"Eliminate below a pivot to reach echelon form, then back-substitute.",steps:[`Augmented matrix: [[2,1|${4*n}],[1,-1|-${n}]]. Swap rows.`,`Apply R2 -> R2-2R1: the second row is [0,3|${6*n}].`,`Back-substitute: 3y=${6*n}, so y=${2*n}.`,`Use x-y=-${n}: x=${2*n}-${n}=${n}.`],answer:`x=${n}, y=${2*n}.`};
+        },
+        "3:4": n => {
+          return {problem:`Solve 3x+2y=${7*n} and x-y=-${n} by Gauss-Jordan elimination.`,formula:"Continue row reduction until the coefficient side is the identity matrix.",steps:[`Start with [[3,2|${7*n}],[1,-1|-${n}]]; swap rows.`,`Apply R2 -> R2-3R1 to get [[1,-1|-${n}],[0,5|${10*n}]].`,`Scale R2 by 1/5: [[1,-1|-${n}],[0,1|${2*n}]].`,`Apply R1 -> R1+R2: [[1,0|${n}],[0,1|${2*n}]].`],answer:`x=${n}, y=${2*n}.`};
+        },
+        "3:5": n => {
+          return {problem:`At a junction, outgoing flows x and y total ${10*n}; road x carries ${2*n} more vehicles per hour than road y. Find both rates.`,formula:"Steady-flow conservation: total inflow=total outflow. Use the measured difference as a second linear equation.",steps:[`Total-flow equation: x+y=${10*n}.`,`Difference equation: x-y=${2*n}.`,`Add: 2x=${12*n}, so x=${6*n}.`,`Subtract the difference from the total, or substitute: y=${4*n}.`],answer:`x=${6*n} and y=${4*n} vehicles/hour.`};
+        },
+        "3:6": n => {
+          return {problem:`Find eigenvalues and eigenvectors of A=[[${n},1],[1,${n}]].`,formula:"det(A-lambda I)=0; then solve (A-lambda I)v=0 for each eigenvalue.",steps:[`Characteristic determinant: (${n}-lambda)^2-1=0.`,`Factor as (${n}-lambda-1)(${n}-lambda+1)=0.`,`Eigenvalues are lambda=${n+1} and lambda=${n-1}.`,`For lambda=${n+1}, v=(1,1); for lambda=${n-1}, v=(1,-1).`],answer:`Eigenpairs: (${n+1},(1,1)) and (${n-1},(1,-1)).`};
+        },
+        "3:7": n => {
+          return {problem:`Diagonalize A=[[${n},1],[1,${n}]].`,formula:"A=PDP^(-1), with eigenvectors as columns of P and corresponding eigenvalues on D's diagonal.",steps:[`From the eigenproblem, v1=(1,1) has lambda1=${n+1}; v2=(1,-1) has lambda2=${n-1}.`,`Set P=[[1,1],[1,-1]] and D=diag(${n+1},${n-1}).`,`P^(-1)=(1/2)[[1,1],[1,-1]].`,`Therefore A=PDP^(-1); multiplying gives [[${n},1],[1,${n}]].`],answer:`P=[[1,1],[1,-1]], D=diag(${n+1},${n-1}), A=PDP^(-1).`};
+        },
+        "4:0": n => {
+          return {problem:`Let p=${n}+2x and q=${n+1}-x in P1. Show their sum and twice p stay in P1.`,formula:"P1={a+bx : a,b in R}; closure requires sums and scalar multiples to remain in the set.",steps:[`Add: p+q=(${n}+${n+1})+(2-1)x=${2*n+1}+x.`,`This is still a polynomial of degree at most one.`,`Scale: 2p=2(${n}+2x)=${2*n}+4x.`,`This also has degree at most one; the zero polynomial and negatives are in P1 as well.`],answer:"The examples verify closure; P1 is a vector space under the usual operations."};
+        },
+        "4:1": n => {
+          return {problem:`Show W={(x,y): y=${n}x} is a subspace of R2.`,formula:"Subspace test: 0 is in W and au+bv is in W for all u,v in W and scalars a,b.",steps:[`(0,0) satisfies y=${n}x, so the zero vector belongs.`,`Let u=(s,${n}s), v=(t,${n}t) be in W.`,`For scalars a,b, au+bv=(as+bt, ${n}(as+bt)).`,`The second coordinate remains ${n} times the first, so the combination is in W.`],answer:"W is a subspace of R2."};
+        },
+        "4:2": n => {
+          return {problem:`Express (${2*n+1},1) as a combination of (1,1) and (1,-1).`,formula:"Set a(1,1)+b(1,-1)=(X,Y), then solve a+b=X and a-b=Y.",steps:[`The component equations are a+b=${2*n+1} and a-b=1.`,`Add them: 2a=${2*n+2}, so a=${n+1}.`,`Subtract the second equation from the first: 2b=${2*n}, so b=${n}.`,`Check: (${n+1}+${n}, ${n+1}-${n})=(${2*n+1},1).`],answer:`(${2*n+1},1)=(${n+1})(1,1)+(${n})(1,-1).`};
+        },
+        "4:3": n => {
+          const determinant=1-n*(n+1);
+          return {problem:`Test independence of v1=(1,${n}) and v2=(${n+1},1).`,formula:"For two vectors in R2, a nonzero determinant of the column matrix proves independence.",steps:[`Form M=[[1,${n+1}],[${n},1]].`,`det(M)=1(1)-${n}(${n+1})=1-${n*(n+1)}=${determinant}.`,`Since ${determinant} is nonzero for n>=2, the only solution to c1v1+c2v2=0 is c1=c2=0.`],answer:"The vectors are linearly independent."};
+        },
+        "4:4": n => {
+          return {problem:`Show B={(1,${n}),(${n},1)} is a basis for R2 and give the dimension.`,formula:"Two vectors form a basis of R2 iff their 2x2 determinant is nonzero; dim(R2)=2.",steps:[`Place the vectors in columns: M=[[1,${n}],[${n},1]].`,`det(M)=1-${n*n}=${1-n*n}.`,`For n>=2 this is nonzero, so the vectors are independent and span R2.`,`The basis has two vectors.`],answer:"B is a basis and dim(R2)=2."};
+        },
+        "4:5": n => {
+          return {problem:`Find bases for row and column spaces of A=[[1,${n}],[2,${2*n}]].`,formula:"Use nonzero rows of an echelon form for the row space; use pivot columns from the original matrix for the column space.",steps:[`Apply R2 -> R2-2R1 to obtain [[1,${n}],[0,0]].`,`The nonzero row (1,${n}) spans the row space.`,`Column 2 of the original matrix is ${n} times column 1.`,`The first original column (1,2) spans the column space.`],answer:`Row-space basis {(1,${n})}; column-space basis {(1,2)}; rank=1.`};
+        },
+        "4:6": n => {
+          return {problem:`Find coordinates of v=(${2*n+1},1) in B=((1,1),(1,-1)).`,formula:"Write v=a(1,1)+b(1,-1); then [v]_B=(a,b)^T.",steps:[`Equate components: a+b=${2*n+1}, a-b=1.`,`Add to get a=${n+1}.`,`Subtract to get b=${n}.`,`Verify: (${n+1})(1,1)+${n}(1,-1)=(${2*n+1},1).`],answer:`[v]_B=(${n+1},${n})^T.`};
+        },
+        "4:7": n => {
+          return {problem:`For u=(${n},${n+1}) and v=(${n+1},-${n}), check orthogonality and compute proj_u(v).`,formula:"u dot v=sum u_i v_i; proj_u(v)=((v dot u)/(u dot u))u.",steps:[`Compute u dot v=${n}(${n+1})+(${n+1})(-${n})=0.`,`Thus the vectors are orthogonal.`,`u dot u=${n}^2+(${n+1})^2=${n*n+(n+1)*(n+1)}.`,`Projection coefficient is 0/[${n*n+(n+1)*(n+1)}]=0.`],answer:"u dot v=0 and proj_u(v)=(0,0)."};
+        },
+        "5:0": n => {
+          return {problem:`Check linearity of T(x,y)=(${n}x-y,x+${n}y), then evaluate T(1,2).`,formula:"Linearity: T(u+v)=T(u)+T(v) and T(cu)=cT(u); a map given by a matrix with no constant term is linear.",steps:[`The coefficient matrix is [[${n},-1],[1,${n}]], so each output component is a linear combination of x and y.`,`Distributing coefficients over sums gives T(u+v)=T(u)+T(v).`,`Factoring any scalar c gives T(cu)=cT(u).`,`T(1,2)=(${n}-2,1+2${n})=(${n-2},${1+2*n}).`],answer:`T is linear and T(1,2)=(${n-2},${1+2*n}).`};
+        },
+        "5:1": n => {
+          return {problem:`Let T(x,y)=(${n}x,y) and S(x,y)=(x,${n}y). Find T+S and T o S.`,formula:"(T+S)(v)=T(v)+S(v); (T o S)(v)=T(S(v)).",steps:[`Add outputs: (T+S)(x,y)=(${n}x,y)+(x,${n}y).`,`Therefore (T+S)(x,y)=(${n+1}x,${n+1}y).`,`First apply S: S(x,y)=(x,${n}y).`,`Then apply T: T(S(x,y))=(${n}x,${n}y).`],answer:`(T+S)(x,y)=(${n+1}x,${n+1}y); (T o S)(x,y)=(${n}x,${n}y).`};
+        },
+        "5:2": n => {
+          return {problem:`Find the standard matrix and image of (1,1) for T(x,y)=(${n}x+2y,3x-y).`,formula:"The columns of [T] are T(e1) and T(e2); then [T(v)]=[T][v].",steps:[`T(1,0)=(${n},3), giving the first column.`,`T(0,1)=(2,-1), giving the second column.`,`Thus [T]=[[${n},2],[3,-1]].`,`Multiply by (1,1): T(1,1)=(${n}+2,3-1)=(${n+2},2).`],answer:`[T]=[[${n},2],[3,-1]], and T(1,1)=(${n+2},2).`};
+        },
+        "5:3": n => {
+          return {problem:`Compare A=[[1,${n}],[2,${2*n}]] and B=[[${n},1],[1,${n}]] for singularity.`,formula:"For a 2x2 matrix, det([[a,b],[c,d]])=ad-bc; determinant zero means singular.",steps:[`det(A)=1(2${n})-${n}(2)=${2*n}-${2*n}=0, so A is singular.`,`det(B)=${n}^2-1=${n*n-1}.`,`Since n>=2, det(B)>0, so B is nonsingular.`,`A has dependent columns; B has an inverse.`],answer:"A is singular; B is nonsingular."};
+        },
+        "5:4": n => {
+          return {problem:`Invert T(x,y)=(${n}x-y,x+${n}y). Use it to recover (2,1) from its output.`,formula:"For A=[[a,b],[c,d]], A^(-1)=(1/(ad-bc))[[d,-b],[-c,a]] if det(A) is nonzero.",steps:[`A=[[${n},-1],[1,${n}]], so det(A)=${n*n}+1.`,`A^(-1)=1/(${n*n+1})[[${n},1],[-1,${n}]].`,`The output of (2,1) is (2${n}-1,${n}+2).`,`Apply A^(-1): x=[${n}(2${n}-1)+(${n}+2)]/(${n*n+1})=2; y=[-(2${n}-1)+${n}(${n}+2)]/(${n*n+1})=1.`],answer:"The map is invertible and the recovered input is (2,1)."};
+        },
+        "5:5": n => {
+          return {problem:`For T:R3->R2, T(x,y,z)=(x+${n}y,y+z), find rank, nullity, and kernel.`,formula:"Rank counts independent output directions. Solve T(v)=0 for the kernel; rank+nullity=dimension of the domain.",steps:[`The matrix is [[1,${n},0],[0,1,1]]; its rows are independent, so rank=2.`,`Kernel equations: x+${n}y=0 and y+z=0.`,`Let y=t. Then x=-${n}t and z=-t, so (x,y,z)=t(-${n},1,-1).`,`The kernel has one free parameter, so nullity=1.`],answer:`rank=2; nullity=1; ker(T)=span{(-${n},1,-1)}.`};
+        },
+        "5:6": n => {
+          const domain=n+2;
+          return {problem:`Let T:R^${domain}->R2 send (x1,...,x${domain}) to (x1,x2). Verify rank-nullity.`,formula:"dim(V)=rank(T)+nullity(T). The rank is the number of independent output coordinates; the nullity is the number of free input coordinates sent to zero.",steps:[`The domain dimension is ${domain}.`,`The first two coordinates can vary independently, so rank(T)=2.`,`The remaining ${n} input coordinates must be zero in the kernel output and are free; nullity(T)=${n}.`,`Add: rank+nullity=2+${n}=${domain}=dim(R^${domain}).`],answer:`Rank-nullity holds: ${domain}=2+${n}.`};
+        }
+      };
+      const build = builders[`${moduleNumber}:${topicIndex}`];
+      if (!build) throw new Error(`Missing practice-problem generator for module ${moduleNumber}, topic ${topicIndex + 1}.`);
+      return Array.from({length:9}, (_, index) => build(index + 2));
+    }
+    function formatMath(text) {
+      return String(text)
+        .replace(/\^\(([^)]+)\)/g, "<sup>$1</sup>")
+        .replace(/\^(-?\d+)/g, "<sup>$1</sup>")
+        .replace(/_([A-Za-z0-9]+)/g, "<sub>$1</sub>")
+        .replace(/\bR([23])\b/g, "R<sup>$1</sup>")
+        .replace(/\bpi\b/g, "π")
+        .replace(/\blambda\b/g, "λ")
+        .replace(/\bsqrt\(([^()]*)\)/g, "√($1)");
+    }
+    function renderSyllabus() {
+      $("syllabusList").innerHTML = modules.map(module => `<details class="topic"><summary>Module ${module.n}: ${module.title}</summary><p>${module.focus}</p><div>${module.topics.map((topic, index) => {
+        const lesson = lessonDetails[module.n][index];
+        const extraProblems = makePracticeProblems(module.n, index);
+        const allProblems = [{problem:lesson.problem, formula:lesson.formulas, steps:lesson.steps, answer:lesson.answer}, ...extraProblems];
+        return `<details class="topic lesson"><summary>${topic}</summary><p><strong>Concept:</strong> ${lesson.explanation}</p><p class="formula"><span class="math-label">Key formulas and identities</span>${formatMath(lesson.formulas)}</p><h4 class="solution-title">Ten fully worked problems</h4><div class="problem-set">${allProblems.map((problem, problemIndex) => `<details><summary>Problem ${problemIndex+1}: ${formatMath(problem.problem)}</summary><p class="formula"><span class="math-label">Formula used</span>${formatMath(problem.formula)}</p><ol>${problem.steps.map(step => `<li>${formatMath(step)}</li>`).join("")}</ol><p class="answer-line">Result: ${formatMath(problem.answer)}</p></details>`).join("")}</div></details>`;
+      }).join("")}</div><label><input type="checkbox" style="width:auto" data-done="${module.n}" onchange="saveProgress()"> Mark module complete</label></details>`).join("");
+      loadProgress();
+    }
+    function saveProgress() {
+      const completed = [...document.querySelectorAll("[data-done]:checked")].map(item => item.dataset.done);
+      localStorage.setItem("mathhub_done", JSON.stringify(completed));
+      progress();
+    }
+    function loadProgress() {
+      const completed = JSON.parse(localStorage.getItem("mathhub_done") || "[]");
+      document.querySelectorAll("[data-done]").forEach(item => { item.checked = completed.includes(item.dataset.done); });
+      progress();
+    }
+    function progress() {
+      const completed = JSON.parse(localStorage.getItem("mathhub_done") || "[]");
+      $("progressList").innerHTML = modules.map(module => `<div class="row"><span>${module.n}. ${module.title}</span><span class="small">${completed.includes(String(module.n)) ? "Completed" : "In progress"}</span></div><div class="progress"><i style="width:${completed.includes(String(module.n)) ? 100 : 0}%"></i></div>`).join("");
+    }
+    function renderQuestions() {
+      const filter = $("moduleFilter").value;
+      const search = $("searchQ").value.toLowerCase();
+      const filtered = questions.filter(question => (filter === "all" || question[0] === Number(filter)) && (question[1] + question[2]).toLowerCase().includes(search));
+      $("questionList").innerHTML = filtered.map(question => `<div class="question"><span class="pill">Module ${question[0]}</span><b>${question[1]}</b><div><button onclick="this.nextElementSibling.classList.toggle('show')">Show answer / hint</button><div class="answer">${question[2]}</div></div></div>`).join("") || '<p class="muted">No matching questions.</p>';
+    }
+    $("moduleFilter").addEventListener("change", renderQuestions);
+    $("searchQ").addEventListener("input", renderQuestions);
+    function solverFields() {
+      const operation = $("operation").value;
+      const fields = {partial:["a","b","c","d","e","x","y"],gradient:["a","b","c","x","y","z"],gauss:["a","b","e","c","d","f"],det:["a","b","c","d"],eigen:["a","b","c","d"]}[operation];
+      const defaults = {a:1,b:1,c:1,d:0,e:0,f:0,x:1,y:1,z:1};
+      $("fields").innerHTML = fields.map(key => `<label>${key.toUpperCase()} <input type="number" step="any" id="v_${key}" value="${defaults[key]}"></label>`).join("");
+    }
+    function val(key) { return Number($("v_" + key).value); }
+    function calculate() {
+      const operation = $("operation").value;
+      let result = "";
+      if (operation === "partial") {
+        const [a,b,c,d,e,x,y] = ["a","b","c","d","e","x","y"].map(val);
+        result = `For f=${a}x^2+${b}xy+${c}y^2+${d}x+${e}y:<br>df/dx = ${2*a}x + ${b}y + ${d}<br>df/dy = ${b}x + ${2*c}y + ${e}<br>At (${x}, ${y}): fx=${2*a*x+b*y+d}; fy=${b*x+2*c*y+e}.`;
+      } else if (operation === "gradient") {
+        const [a,b,c,x,y,z] = ["a","b","c","x","y","z"].map(val);
+        result = `For f=${a}x^2+${b}y^2+${c}z^2:<br>grad f = (${2*a}x, ${2*b}y, ${2*c}z)<br>At (${x},${y},${z}): grad f = (${2*a*x}, ${2*b*y}, ${2*c*z}).`;
+      } else if (operation === "gauss") {
+        const [a,b,e,c,d,f] = ["a","b","e","c","d","f"].map(val);
+        const determinant = a*d-b*c;
+        result = Math.abs(determinant) < 1e-10
+          ? "The coefficient determinant is zero. This system may have no solution or infinitely many solutions; inspect consistency."
+          : `Using Cramer's rule:<br>D=${determinant}<br>x=(ed-bf)/D = ${(e*d-b*f)/determinant}<br>y=(af-ec)/D = ${(a*f-e*c)/determinant}`;
+      } else if (operation === "det") {
+        const [a,b,c,d] = ["a","b","c","d"].map(val);
+        const determinant = a*d-b*c;
+        result = `Determinant = ad-bc = ${determinant}.<br>` + (Math.abs(determinant) < 1e-10
+          ? "Matrix is singular; inverse does not exist."
+          : `Inverse = (1/${determinant}) [[${d}, ${-b}],[${-c}, ${a}]].`);
+      } else {
+        const [a,b,c,d] = ["a","b","c","d"].map(val);
+        const trace = a+d;
+        const determinant = a*d-b*c;
+        const discriminant = trace*trace-4*determinant;
+        result = discriminant >= 0
+          ? `Characteristic equation: lambda^2 - ${trace}lambda + ${determinant}=0.<br>Eigenvalues: ${(trace+Math.sqrt(discriminant))/2}, ${(trace-Math.sqrt(discriminant))/2}.`
+          : `Characteristic equation: lambda^2 - ${trace}lambda + ${determinant}=0.<br>Eigenvalues are complex: ${trace/2} +/- ${(Math.sqrt(-discriminant)/2)}i.`;
+      }
+      $("result").innerHTML = result;
+    }
+    function startQuiz() {
+      const selected = [questions[0],questions[4],questions[5],questions[8],questions[9],questions[11],questions[12],questions[14],questions[18],questions[19]];
+      $("quizArea").innerHTML = selected.map((question,index) => `<div class="question"><b>${index+1}. ${question[1]}</b><p class="small">Write your answer on paper, then reveal the key.</p><button onclick="this.nextElementSibling.classList.toggle('show')">Reveal answer</button><div class="answer">${question[2]}</div></div>`).join("");
+      $("quizResult").innerHTML = '<p class="muted">Attempt all ten before revealing the answer keys. Self-assess each response.</p>';
+    }
+    renderSyllabus();
+    renderQuestions();
+    solverFields();
+    $("labList").innerHTML = labs.map(activity => `<li>${activity}</li>`).join("");
+    $("qcount").textContent = questions.length + "+";
+    progress();
+    startQuiz();
+  </script>
+</body>
+</html>
